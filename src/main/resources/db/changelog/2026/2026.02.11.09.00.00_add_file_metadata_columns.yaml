@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - changeSet:
+      id: "2026.02.11.09.00.00"
+      author: "Adrian K"
+      changes:
+        - addColumn:
+            tableName: films
+            columns:
+              - column:
+                  name: original_file_name
+                  type: varchar(500)
+              - column:
+                  name: content_type
+                  type: varchar(100)
+        
+        - dropNotNullConstraint:
+            tableName: films
+            columnName: file_size_bytes
+            columnDataType: bigint
+        
+        - sql:
+            sql: |
+              ALTER TABLE films ADD CONSTRAINT chk_film_size_optional
+              CHECK (file_size_bytes IS NULL OR (file_size_bytes > 0 AND file_size_bytes <= 1073741824));
+        
+        - sql:
+            sql: |
+              ALTER TABLE films DROP CONSTRAINT chk_film_size;

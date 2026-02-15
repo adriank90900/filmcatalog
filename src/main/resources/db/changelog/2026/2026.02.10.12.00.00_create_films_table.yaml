@@ -1,0 +1,113 @@
+databaseChangeLog:
+  - changeSet:
+      id: "2026.02.10.12.00.00"
+      author: "Adrian K"
+      changes:
+        - createTable:
+            tableName: films
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(300)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: director
+                  type: varchar(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: production_year
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: file_size_bytes
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: value
+                  type: integer
+                  constraints:
+                    nullable: false
+                  defaultValue: 0
+              - column:
+                  name: file_path
+                  type: varchar(500)
+              - column:
+                  name: production_type
+                  type: varchar(20)
+              - column:
+                  name: user_rating
+                  type: varchar(20)
+              - column:
+                  name: created_date
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: modified_date
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: version
+                  type: bigint
+                  constraints:
+                    nullable: false
+                  defaultValue: 0
+        
+        - createIndex:
+            tableName: films
+            indexName: idx_films_ranking
+            columns:
+              - column:
+                  name: value
+        
+        - createIndex:
+            tableName: films
+            indexName: idx_films_size
+            columns:
+              - column:
+                  name: file_size_bytes
+        
+        - sql:
+            sql: |
+              ALTER TABLE films ADD CONSTRAINT chk_film_size
+              CHECK (file_size_bytes > 0 AND file_size_bytes <= 1073741824);
+              
+              ALTER TABLE films ADD CONSTRAINT chk_production_year
+              CHECK (production_year >= 1888 AND production_year <= 2100);
+
+  - changeSet:
+      id: "2026.02.10.12.00.01"
+      author: "Adrian K"
+      changes:
+        - createTable:
+            tableName: film_streaming_platforms
+            columns:
+              - column:
+                  name: film_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_film_platforms
+                    references: films(id)
+                    deleteCascade: true
+              - column:
+                  name: streaming_platforms
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+        
+        - addUniqueConstraint:
+            tableName: film_streaming_platforms
+            columnNames: film_id, streaming_platforms
+            constraintName: uk_film_platform
