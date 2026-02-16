@@ -1,6 +1,10 @@
 package pl.com.interview.filmcatalog.integration.digikat.adapter;
 
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import java.time.Instant;
+import java.util.EnumSet;
+import java.util.Objects;
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
@@ -13,11 +17,6 @@ import pl.com.interview.filmcatalog.domain.film.model.ProductionType;
 import pl.com.interview.filmcatalog.domain.film.model.StreamingPlatform;
 import pl.com.interview.filmcatalog.domain.film.model.UserRating;
 import pl.com.interview.filmcatalog.integration.digikat.client.DigiKatRestClient;
-
-import java.time.Instant;
-import java.util.EnumSet;
-import java.util.Objects;
-import java.util.Set;
 
 @Component
 @Primary

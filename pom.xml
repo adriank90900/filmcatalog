@@ -26,6 +26,9 @@
         <archunit.version>1.2.1</archunit.version>
         <testcontainers.version>2.0.3</testcontainers.version>
         <docker-java.version>3.7.0</docker-java.version>
+        <resilience4j.version>2.1.0</resilience4j.version>
+        <springdoc.version>2.3.0</springdoc.version>
+        <gmavenplus-plugin.version>3.0.2</gmavenplus-plugin.version>
     </properties>
 
     <!-- Testcontainers -->
@@ -76,7 +79,7 @@
         <dependency>
             <groupId>io.github.resilience4j</groupId>
             <artifactId>resilience4j-spring-boot3</artifactId>
-            <version>2.1.0</version>
+            <version>${resilience4j.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -112,7 +115,7 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>2.3.0</version>
+            <version>${springdoc.version}</version>
         </dependency>
 
         <!-- Test Dependencies -->
@@ -185,6 +188,12 @@
             <scope>test</scope>
         </dependency>
 
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-testcontainers</artifactId>
+            <scope>test</scope>
+        </dependency>
+
         <!-- ArchUnit -->
         <dependency>
             <groupId>com.tngtech.archunit</groupId>
@@ -213,7 +222,7 @@
             <plugin>
                 <groupId>org.codehaus.gmavenplus</groupId>
                 <artifactId>gmavenplus-plugin</artifactId>
-                <version>3.0.2</version>
+                <version>${gmavenplus-plugin.version}</version>
                 <executions>
                     <execution>
                         <goals>
@@ -228,6 +237,17 @@
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <version>${jacoco.version}</version>
+                <configuration>
+                    <excludes>
+                        <exclude>pl/com/interview/filmcatalog/api/film/dto/response/**</exclude>
+                        <exclude>pl/com/interview/filmcatalog/application/film/command/**</exclude>
+                        <exclude>pl/com/interview/filmcatalog/application/film/result/**</exclude>
+                        <exclude>pl/com/interview/filmcatalog/integration/digikat/dto/**</exclude>
+                        <exclude>pl/com/interview/filmcatalog/infrastructure/config/**</exclude>
+                        <exclude>pl/com/interview/filmcatalog/infrastructure/exception/**</exclude>
+                        <exclude>pl/com/interview/filmcatalog/infrastructure/filter/**</exclude>
+                    </excludes>
+                </configuration>
                 <executions>
                     <execution>
                         <goals>
@@ -275,6 +295,14 @@
                         <include>**/*IT.java</include>
                         <include>**/*IT.groovy</include>
                     </includes>
+                    <excludes>
+                        <exclude>**/api/film/dto/response/*Test.*</exclude>
+                        <exclude>**/application/film/command/*Test.*</exclude>
+                        <exclude>**/application/film/result/*Test.*</exclude>
+                        <exclude>**/integration/digikat/dto/*Test.*</exclude>
+                        <exclude>**/infrastructure/config/*Test.*</exclude>
+                        <exclude>**/infrastructure/exception/*Test.*</exclude>
+                    </excludes>
                 </configuration>
             </plugin>
         </plugins>

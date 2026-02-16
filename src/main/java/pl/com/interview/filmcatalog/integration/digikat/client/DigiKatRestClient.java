@@ -1,5 +1,9 @@
 package pl.com.interview.filmcatalog.integration.digikat.client;
 
+import java.time.Duration;
+import java.time.Instant;
+import java.util.HashSet;
+import java.util.Set;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -12,11 +16,6 @@ import pl.com.interview.filmcatalog.domain.film.model.StreamingPlatform;
 import pl.com.interview.filmcatalog.domain.film.model.UserRating;
 import pl.com.interview.filmcatalog.integration.digikat.config.DigiKatConfig;
 import pl.com.interview.filmcatalog.integration.digikat.dto.DigiKatResponse;
-
-import java.time.Duration;
-import java.time.Instant;
-import java.util.HashSet;
-import java.util.Set;
 
 
 @Component

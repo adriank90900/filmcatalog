@@ -1,15 +1,30 @@
 package pl.com.interview.filmcatalog.domain.film.model;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
-import lombok.*;
-import pl.com.interview.filmcatalog.domain.film.exception.FilmSizeExceededException;
-import pl.com.interview.filmcatalog.domain.film.exception.InvalidFilmDataException;
-
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import pl.com.interview.filmcatalog.domain.film.exception.FilmSizeExceededException;
+import pl.com.interview.filmcatalog.domain.film.exception.InvalidFilmDataException;
 
 
 @Entity

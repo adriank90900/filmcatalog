@@ -2,13 +2,13 @@ package pl.com.interview.filmcatalog.api.film.dto.response;
 
 import java.time.Instant;
 
-
 public record ErrorResponse(
     String code,
     String message,
-    Instant timestamp
+    Instant timestamp,
+    String traceId
 ) {
-    public ErrorResponse(String code, String message) {
-        this(code, message, Instant.now());
+    public ErrorResponse(String code, String message, String traceId) {
+        this(code, message, Instant.now(), traceId);
     }
 }

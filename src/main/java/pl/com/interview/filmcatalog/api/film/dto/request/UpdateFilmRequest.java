@@ -1,6 +1,8 @@
 package pl.com.interview.filmcatalog.api.film.dto.request;
 
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Size;
 
 public record UpdateFilmRequest(
     

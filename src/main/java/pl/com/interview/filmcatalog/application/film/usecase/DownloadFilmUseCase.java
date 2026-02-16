@@ -1,5 +1,6 @@
 package pl.com.interview.filmcatalog.application.film.usecase;
 
+import java.io.InputStream;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -11,8 +12,6 @@ import pl.com.interview.filmcatalog.application.film.port.out.LoadFilmPort;
 import pl.com.interview.filmcatalog.application.film.result.FilmFileResult;
 import pl.com.interview.filmcatalog.domain.film.exception.FilmNotFoundException;
 import pl.com.interview.filmcatalog.domain.film.model.Film;
-
-import java.io.InputStream;
 
 @Service
 @RequiredArgsConstructor

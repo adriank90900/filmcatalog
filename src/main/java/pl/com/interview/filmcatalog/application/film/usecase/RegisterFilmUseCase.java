@@ -1,5 +1,6 @@
 package pl.com.interview.filmcatalog.application.film.usecase;
 
+import java.io.ByteArrayInputStream;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -15,8 +16,6 @@ import pl.com.interview.filmcatalog.domain.film.exception.DigiKatIntegrationExce
 import pl.com.interview.filmcatalog.domain.film.model.Film;
 import pl.com.interview.filmcatalog.domain.film.model.Ranking;
 import pl.com.interview.filmcatalog.domain.film.service.RankingDomainService;
-
-import java.io.ByteArrayInputStream;
 
 @Service
 @RequiredArgsConstructor

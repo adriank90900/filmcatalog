@@ -1,5 +1,7 @@
 package pl.com.interview.filmcatalog.api.film.controller;
 
+import jakarta.validation.Valid;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.InputStreamResource;
@@ -7,7 +9,16 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestPart;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import pl.com.interview.filmcatalog.api.film.dto.request.RegisterFilmRequest;
 import pl.com.interview.filmcatalog.api.film.dto.request.SendCriticScoreRequest;
@@ -17,12 +28,20 @@ import pl.com.interview.filmcatalog.api.film.dto.response.FilmListResponse;
 import pl.com.interview.filmcatalog.api.film.dto.response.FilmResponse;
 import pl.com.interview.filmcatalog.api.film.dto.response.RankingResponse;
 import pl.com.interview.filmcatalog.api.film.mapper.FilmDtoMapper;
-import pl.com.interview.filmcatalog.application.film.command.*;
-import pl.com.interview.filmcatalog.application.film.port.in.*;
+import pl.com.interview.filmcatalog.application.film.command.CalculateRankingCommand;
+import pl.com.interview.filmcatalog.application.film.command.DeleteFilmCommand;
+import pl.com.interview.filmcatalog.application.film.command.DownloadFilmCommand;
+import pl.com.interview.filmcatalog.application.film.command.GetFilmDetailsCommand;
+import pl.com.interview.filmcatalog.application.film.command.ListFilmsCommand;
+import pl.com.interview.filmcatalog.application.film.port.in.CalculateRankingPort;
+import pl.com.interview.filmcatalog.application.film.port.in.DeleteFilmPort;
+import pl.com.interview.filmcatalog.application.film.port.in.DownloadFilmPort;
+import pl.com.interview.filmcatalog.application.film.port.in.GetFilmDetailsPort;
+import pl.com.interview.filmcatalog.application.film.port.in.ListFilmsPort;
+import pl.com.interview.filmcatalog.application.film.port.in.RegisterFilmPort;
+import pl.com.interview.filmcatalog.application.film.port.in.SendCriticScorePort;
+import pl.com.interview.filmcatalog.application.film.port.in.UpdateFilmPort;
 import pl.com.interview.filmcatalog.domain.film.exception.InvalidFilmDataException;
-
-import jakarta.validation.Valid;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/films")

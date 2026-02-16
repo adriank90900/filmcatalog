@@ -1,5 +1,8 @@
 package pl.com.interview.filmcatalog.application.film.command;
 
+import lombok.Builder;
+
+@Builder
 public record RegisterFilmCommand(
     String title,
     String director,
@@ -9,10 +12,6 @@ public record RegisterFilmCommand(
     Long fileSizeInBytes,
     String contentType
 ) {
-    public RegisterFilmCommand(String title, String director, Integer productionYear) {
-        this(title, director, productionYear, null, null, null, null);
-    }
-
     public boolean hasFile() {
         return fileContent != null && fileContent.length > 0;
     }

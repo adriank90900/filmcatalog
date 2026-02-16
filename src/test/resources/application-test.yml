@@ -1,8 +1,4 @@
 spring:
-  datasource:
-    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
-    url: jdbc:tc:postgresql:15:///testdb
-  
   jpa:
     hibernate:
       ddl-auto: validate
@@ -35,6 +31,6 @@ resilience4j:
         permittedNumberOfCallsInHalfOpenState: 3
         automaticTransitionFromOpenToHalfOpenEnabled: true
 
-file:
-  storage:
-    location: target/test-files
+filestorage:
+  location: target/test-files
+  max-file-size: 1073741824

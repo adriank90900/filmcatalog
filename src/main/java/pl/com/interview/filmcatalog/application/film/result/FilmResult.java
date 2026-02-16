@@ -1,10 +1,12 @@
 package pl.com.interview.filmcatalog.application.film.result;
 
-import pl.com.interview.filmcatalog.domain.film.model.*;
-
 import java.time.Instant;
 import java.util.Set;
 import java.util.UUID;
+import pl.com.interview.filmcatalog.domain.film.model.Film;
+import pl.com.interview.filmcatalog.domain.film.model.ProductionType;
+import pl.com.interview.filmcatalog.domain.film.model.StreamingPlatform;
+import pl.com.interview.filmcatalog.domain.film.model.UserRating;
 
 public record FilmResult(
     UUID id,

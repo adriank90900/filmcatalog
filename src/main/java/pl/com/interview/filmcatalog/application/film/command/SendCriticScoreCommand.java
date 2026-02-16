@@ -1,9 +1,8 @@
 package pl.com.interview.filmcatalog.application.film.command;
 
-import pl.com.interview.filmcatalog.domain.film.exception.InvalidFilmDataException;
-
 import java.util.Objects;
 import java.util.UUID;
+import pl.com.interview.filmcatalog.domain.film.exception.InvalidFilmDataException;
 
 public record SendCriticScoreCommand(UUID filmId, int criticScore) {
     public SendCriticScoreCommand {

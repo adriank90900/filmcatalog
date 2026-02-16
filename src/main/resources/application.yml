@@ -61,6 +61,8 @@ resilience4j:
           - pl.com.interview.filmcatalog.domain.film.exception.DigiKatIntegrationException
 
 logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [traceId=%X{traceId}] %-5level %logger{36} - %msg%n"
   level:
     pl.com.interview.filmcatalog: INFO
     org.springframework: WARN
