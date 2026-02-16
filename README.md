@@ -51,12 +51,12 @@ Dependencies are unidirectional: api → application → domain
 
 ## Technology Stack
 
--   Java 21\
--   Spring Boot 3\
--   Spring Data JPA + PostgreSQL\
--   Liquibase\
--   Resilience4j / Spring Retry\
--   Spock + Testcontainers\
+-   Java 21
+-   Spring Boot 3
+-   Spring Data JPA + PostgreSQL
+-   Liquibase
+-   Resilience4j / Spring Retry
+-   Spock + Testcontainers
 -   Docker / Docker Compose
 
 ------------------------------------------------------------------------
